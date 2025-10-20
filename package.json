@@ -1,0 +1,13 @@
+{
+  "name": "block-editor",
+  "version": "0.1.0",
+  "description": "Lightweight block-based editor using Quill and Sortable (editor + media blocks)",
+  "main": "dist/block-editor.min.js",
+  "scripts": {
+    "build": "echo 'No build step required. Files in /dist are ready to use.'",
+    "test": "echo 'No tests defined'"
+  },
+  "keywords": ["editor","quill","sortable","block","wysiwyg","media"],
+  "author": "Shuaib B. A.",
+  "license": "MIT"
+}

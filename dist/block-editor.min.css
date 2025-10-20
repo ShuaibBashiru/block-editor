@@ -1,0 +1,66 @@
+/* Editor UI polish 
+Author: Shuaib B. A.
+Description: Styles for the block editor UI, including buttons and layout adjustments.
+Date: 2025-10-10
+- Quill.js for rich text editing
+- Media blocks with file upload or URL input
+- Drag-and-drop block reordering via Sortable.js
+- Duplicate and Remove block functionality
+*/
+
+
+.block-editor-app { background: transparent; }
+.block-editor-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.be-toolbar-left, .be-toolbar-right { display:flex; gap:8px; align-items:center; }
+.block-editor-btn { background:#f1f6ff; border:1px solid #e4efff; color:#0b63d6; padding:6px 10px; border-radius:8px; font-size:13px; cursor:pointer; }
+.block-editor-btn.primary { background:#0b63d6; color:#fff; border:0; }
+.block-editor-btn.outline { background:transparent; border:1px solid #d6e6ff; color:#0b63d6; }
+.block-editor-btn.ghost { background:transparent; color:#0b63d6; border:1px dashed rgba(11,99,214,0.12); }
+.block-editor-blocks { display:flex; flex-direction:column; gap:12px; }
+.block-editor-block.card { border-radius:10px; box-shadow:0 6px 16px rgba(12,30,60,0.04); border:1px solid rgba(10,50,120,0.04); }
+.block-editor-title { font-weight:700; color:#04243d; }
+.block-editor-muted { color:#6c757d; }
+.be-drag-handle { width:36px; height:36px; background:linear-gradient(180deg,#eef4ff,#dcefff); border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; color:#0b63d6; margin-right:6px; }
+.block-editor-controls-row .form-control { border-radius:6px; }
+.be-quill .ql-toolbar { border-radius:8px 8px 0 0; }
+.be-quill .ql-container { border-radius:0 0 8px 8px; min-height:140px; }
+.block-editor-media-preview img.be-media-img { max-width:100%; border-radius:8px; object-fit:contain; }
+.block-editor-small { color:#6c757d; font-size:13px; }
+.card .btn { border-radius:6px; }
+.block-editor-toolbar-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e9ecef;
+  margin-top: 10px;
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+.block-editor-btn {
+  background: #f3f7ff;
+  border: 1px solid #d6e6ff;
+  color: #0b63d6;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.block-editor-btn.primary { background: #0b63d6; color: white; border: 0; }
+.block-editor-btn.ghost { background: white; border: 1px dashed #a6c8ff; color: #0b63d6; }
+.block-editor-block.card {
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.be-drag-handle {
+  cursor: grab;
+  font-weight: bold;
+  color: #0b63d6;
+  background: #eef5ff;
+  border-radius: 5px;
+  padding: 5px 8px;
+}
+
+
+.card-header .btn {
+  display:none !important;
+}

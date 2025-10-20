@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Block Editor Example</title>
+  <link rel="stylesheet" href="https://cdn.quilljs.com/1.3.7/quill.snow.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="../dist/block-editor.min.css">
+</head>
+<body>
+  <div id="BlockEditor">
+    <div class="block-editor" data-name="contents_json"></div>
+  </div>
+
+  <script defer src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+  <script src="../dist/block-editor.min.js"></script>
+  <script src="../dist/vue.js"></script>
+  <script>
+const BlockEditorApp = {
+    name: 'news_new',
+    props: ['server_record', 'server_message'],
+    data (){
+        return{
+            parameters:{
+            contents: '',
+                }
+            }
+        },
+
+        mounted(){
+            this.getContentFromEditor();
+        },
+    methods:{
+    getContentFromEditor: function(){
+        setTimeout(() => {
+        const instance = Object.values(window.BlockEditorAuto.instances)[0];
+        if (instance) {
+          setInterval(() => {
+            const json = JSON.stringify(instance.exportContent());
+            this.parameters.contents = json;
+          }, 800);
+        }
+      }, 1500);
+    },
+}
+}
+const BlockEditor = Vue.createApp(BlockEditorApp);
+BlockEditor.mount('#BlockEditor');
+
+  </script>
+</body>
+</html>
