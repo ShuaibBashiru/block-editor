@@ -9,6 +9,34 @@
 </head>
 <body>
   <div id="BlockEditor">
+    <div class="modal fade" id="editorModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="editorModalLabel" aria-hiden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-lg  ps-md-3 pe-md-3">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title text-dark" id="">Preview</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+          <div class="container-fluid">
+              <div class="row">
+              <div class="col-md">
+                  <p v-if="parameters.contents==''" class="text-muted text-center">
+                  <em>No content</em>
+                  </p>
+                  <div v-else v-html="parameters.contents">
+                  </div>
+            </div>
+            </div>
+            </div>
+      
+            </div>
+            <div class="modal-footer">
+                      <button class="btn btn-sm btn-outline-danger me-2" data-bs-dismiss="modal" aria-label="Close">Close</button>
+            </div>
+            </div>
+            </div>
+            </div>
+  
     <div class="block-editor" data-name="contents_json"></div>
   </div>
 
@@ -16,6 +44,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
   <script src="../dist/block-editor.min.js"></script>
   <script src="../dist/vue.js"></script>
+  <script src="../dist/bootstrap.js"></script>
+
   <script>
 const BlockEditorApp = {
     name: 'news_new',
